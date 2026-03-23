@@ -4,6 +4,8 @@
 
 This project demonstrates how to train an object detection model using the Ultralytics YOLOv8 architecture on a custom dataset. The dataset is structured into training and validation subsets containing images and corresponding annotation labels.
 
+The project is executed inside a Python virtual environment to ensure dependency isolation and reproducibility.
+
 ---
 
 ## 📁 Project Structure
@@ -24,21 +26,50 @@ C:.
 │   └── labels/
 │       ├── train/
 │       └── val/
-└── runs/
-    └── detect/
-        ├── train*/
-            └── weights/
+├── runs/
+│   └── detect/
+│       ├── train*/
+│           └── weights/
+├── venv/   ← Virtual Environment
+└── train.py
 ```
 
 ---
 
-## ⚙️ Requirements
+## ⚙️ Environment Setup (Virtual Environment)
 
-* Python ≥ 3.8
-* Install dependencies:
+### Step 1: Create Virtual Environment
+
+```
+python -m venv venv
+```
+
+### Step 2: Activate Environment
+
+#### Windows:
+
+```
+venv\Scripts\activate
+```
+
+#### Linux / macOS:
+
+```
+source venv/bin/activate
+```
+
+---
+
+## 📦 Install Dependencies
 
 ```
 pip install ultralytics
+```
+
+(Optional: freeze dependencies)
+
+```
+pip freeze > requirements.txt
 ```
 
 ---
@@ -119,9 +150,10 @@ Each run contains:
 
 ## 🚀 How to Run
 
-1. Open VS Code terminal
-2. Navigate to project folder
-3. Execute:
+1. Activate virtual environment
+2. Open VS Code terminal
+3. Navigate to project folder
+4. Execute:
 
 ```
 python train.py
@@ -131,6 +163,7 @@ python train.py
 
 ## 📌 Notes
 
+* Virtual environment ensures dependency isolation
 * Multiple runs are automatically saved (`train`, `train2`, etc.)
 * Use `best.pt` for inference
 * Modify `data.yaml` to switch datasets
@@ -141,4 +174,4 @@ python train.py
 
 * Hyperparameter tuning
 * Model comparison (YOLOv8 variants)
-* Deployment using APIs
+* Deployment using Flask / FastAPI
